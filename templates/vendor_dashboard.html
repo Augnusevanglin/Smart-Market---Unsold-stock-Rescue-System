@@ -1,0 +1,237 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="page-heading">
+    <h1>👨‍🌾 Vendor Dashboard</h1>
+    <p>Welcome, Demo Vendor!</p>
+    <p>Smart Market – Save Food, Support Vendors ❤️</p>
+</section>
+
+<!-- DASHBOARD STATISTICS -->
+
+<div class="dashboard-cards">
+
+    <div class="dashboard-card">
+        <h3>🥕 Total Stock</h3>
+        <h2>{{ total_quantity }} kg</h2>
+    </div>
+
+    <div class="dashboard-card">
+        <h3>📦 Total Listings</h3>
+        <h2>{{ stock|length }}</h2>
+    </div>
+
+    <div class="dashboard-card">
+        <h3>🛒 Total Orders</h3>
+        <h2>{{ total_orders }}</h2>
+    </div>
+
+    <div class="dashboard-card">
+        <h3>⭐ Average Rating</h3>
+        <h2>{{ average_rating }}/5</h2>
+    </div>
+
+    <div class="dashboard-card">
+        <h3>📝 Customer Reviews</h3>
+        <h2>{{ total_reviews }}</h2>
+    </div>
+
+</div>
+
+
+<!-- QUICK ACTIONS -->
+
+<h2>🚀 Quick Actions</h2>
+
+<div class="dashboard-actions">
+
+    <a href="/add-stock" class="btn">
+        ➕ Add Vegetable Stock
+    </a>
+
+    <a href="/marketplace" class="btn">
+        🛒 View Marketplace
+    </a>
+
+    <a href="/vendor-orders" class="btn">
+        📦 Manage Orders
+    </a>
+
+    <a href="/vendor-rating" class="btn">
+        ⭐ Vendor Ratings
+    </a>
+
+    <a href="/all-feedback" class="btn">
+        📝 Customer Feedback
+    </a>
+
+    <a href="/feedback" class="btn">
+        ✍️ Give Feedback
+    </a>
+
+    <a href="/nearby-vendors" class="btn">
+        📍 Nearby Vendors
+    </a>
+
+</div>
+
+
+<!-- VEGETABLE STOCK -->
+
+<h2>🥕 My Vegetable Stock</h2>
+
+{% if stock %}
+
+<div class="table-container">
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>Vegetable</th>
+                <th>Quantity</th>
+                <th>Original Price</th>
+                <th>Discounted Price</th>
+                <th>Discount</th>
+                <th>Freshness</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+        {% for item in stock %}
+
+            <tr>
+
+                <td>{{ item.vegetable_name }}</td>
+
+                <td>{{ item.quantity }} kg</td>
+
+                <td>₹{{ item.original_price }}/kg</td>
+
+                <td>₹{{ item.discounted_price }}/kg</td>
+
+                <td>{{ item.discount }}% OFF</td>
+
+                <td>
+
+                    {% if item.freshness == "high" %}
+                        🟢 Fresh
+                    {% elif item.freshness == "medium" %}
+                        🟡 Medium
+                    {% else %}
+                        🔴 Needs Quick Sale
+                    {% endif %}
+
+                </td>
+
+            </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% else %}
+
+<div class="empty-state">
+
+    <h3>🥬 No Vegetable Stock Added</h3>
+
+    <p>Add your vegetables to start selling.</p>
+
+    <a href="/add-stock" class="btn">
+        Add Stock Now
+    </a>
+
+</div>
+
+{% endif %}
+
+
+<!-- PROJECT MESSAGE -->
+
+<div class="project-message">
+
+    <h2>🌱 Help Reduce Food Waste!</h2>
+
+    <p>
+        Smart Market connects local vegetable vendors
+        with nearby customers through affordable
+        discounted vegetable listings.
+    </p>
+
+</div>
+
+
+<style>
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 18px;
+    margin: 25px 0;
+}
+
+.dashboard-card {
+    background: #eaf7ed;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    border: 1px solid #cce8d2;
+}
+
+.dashboard-card h3 {
+    color: #28613a;
+    font-size: 16px;
+}
+
+.dashboard-card h2 {
+    color: #16833b;
+    font-size: 27px;
+}
+
+.dashboard-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0 30px;
+}
+
+.project-message {
+    background: #f0f9f1;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 30px;
+    text-align: center;
+}
+
+.project-message h2 {
+    color: #24733a;
+}
+
+.table-container {
+    overflow-x: auto;
+    margin-top: 15px;
+}
+
+@media(max-width: 600px) {
+
+    .dashboard-actions {
+        flex-direction: column;
+    }
+
+    .dashboard-actions .btn {
+        text-align: center;
+    }
+
+}
+
+</style>
+
+{% endblock %}

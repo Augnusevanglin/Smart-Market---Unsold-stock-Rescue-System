@@ -1,0 +1,152 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>📍 Nearby Vegetable Vendors</h1>
+<p>Find affordable vegetables from local vendors.</p>
+
+<button onclick="findMyLocation()" class="btn">
+    📍 Find My Location
+</button>
+
+<p id="locationStatus">Location not selected yet.</p>
+
+<div class="search-box">
+    <input
+        type="text"
+        id="searchVendor"
+        placeholder="Search vendor or vegetable..."
+        onkeyup="filterVendors()"
+    >
+</div>
+
+<div class="vendor-grid" id="vendorGrid">
+
+{% for vendor in vendors %}
+
+<div class="vendor-card">
+
+    <h2>👨‍🌾 {{ vendor.name }}</h2>
+
+    <p>📍 {{ vendor.location }}</p>
+
+    <h3>Available Vegetables</h3>
+
+    {% for vegetable in vendor.vegetables %}
+
+    <div class="vegetable-item">
+        <strong>{{ vegetable.vegetable_name }}</strong>
+        <p>Available: {{ vegetable.quantity }} kg</p>
+        <p>Price: ₹{{ vegetable.discounted_price }}/kg</p>
+        <span>{{ vegetable.discount }}% OFF</span>
+    </div>
+
+    {% endfor %}
+
+    <a href="/marketplace" class="btn">
+        View Vegetables
+    </a>
+
+</div>
+
+{% else %}
+
+<p>No vendors available currently.</p>
+
+{% endfor %}
+
+</div>
+
+<script>
+
+function findMyLocation() {
+
+    const status = document.getElementById("locationStatus");
+
+    if (!navigator.geolocation) {
+        status.innerText = "Location is not supported by your browser.";
+        return;
+    }
+
+    status.innerText = "Finding your location...";
+
+    navigator.geolocation.getCurrentPosition(
+
+        function(position) {
+
+            const latitude = position.coords.latitude;
+            const longitude = position.coords.longitude;
+
+            status.innerText =
+                "Your location: " +
+                latitude.toFixed(4) + ", " +
+                longitude.toFixed(4);
+
+        },
+
+        function(error) {
+
+            status.innerText =
+                "Unable to get location. Please allow location permission.";
+
+        }
+    );
+}
+
+
+function filterVendors() {
+
+    const search = document
+        .getElementById("searchVendor")
+        .value.toLowerCase();
+
+    const cards = document.querySelectorAll(".vendor-card");
+
+    cards.forEach(function(card) {
+
+        const content = card.innerText.toLowerCase();
+
+        card.style.display =
+            content.includes(search) ? "block" : "none";
+
+    });
+
+}
+
+</script>
+
+<style>
+
+.vendor-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.vendor-card {
+    background: #f0f9f0;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #cce8d2;
+}
+
+.vegetable-item {
+    background: white;
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 8px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 13px;
+    margin-top: 20px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+</style>
+
+{% endblock %}

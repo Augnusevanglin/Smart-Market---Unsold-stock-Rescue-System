@@ -1,0 +1,279 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="page-heading">
+    <h1>🛒 Vegetable Marketplace</h1>
+    <p>Discover affordable vegetables and rescue unsold food!</p>
+</section>
+
+<!-- SEARCH AND FILTERS -->
+
+<div class="filter-box">
+
+    <h2>🔍 Find Vegetables</h2>
+
+    <form method="GET" action="/marketplace">
+
+        <label>Search Vegetable</label>
+
+        <input
+            type="text"
+            name="search"
+            value="{{ search }}"
+            placeholder="Search Tomato, Potato, Onion..."
+        >
+
+        <label>Maximum Price (₹/kg)</label>
+
+        <input
+            type="number"
+            name="max_price"
+            min="0"
+            step="0.01"
+            value="{{ max_price }}"
+            placeholder="Enter maximum price"
+        >
+
+        <label>Minimum Discount (%)</label>
+
+        <input
+            type="number"
+            name="min_discount"
+            min="0"
+            max="100"
+            value="{{ min_discount }}"
+            placeholder="Example: 20"
+        >
+
+        <label>Sort Vegetables</label>
+
+        <select name="sort">
+
+            <option value="newest"
+                {% if sort == "newest" %}selected{% endif %}>
+                Recently Added
+            </option>
+
+            <option value="price_low"
+                {% if sort == "price_low" %}selected{% endif %}>
+                Lowest Price First
+            </option>
+
+            <option value="price_high"
+                {% if sort == "price_high" %}selected{% endif %}>
+                Highest Price First
+            </option>
+
+            <option value="discount"
+                {% if sort == "discount" %}selected{% endif %}>
+                Highest Discount First
+            </option>
+
+        </select>
+
+        <button type="submit" class="btn full-width">
+            🔍 Search Vegetables
+        </button>
+
+        <a href="/marketplace" class="reset-link">
+            Clear Filters
+        </a>
+
+    </form>
+
+</div>
+
+
+<!-- VEGETABLE LISTINGS -->
+
+<div class="market-grid">
+
+{% for item in vegetables %}
+
+<div class="vegetable-card">
+
+    <div class="vegetable-icon">
+
+        {% if item.vegetable_name == "Tomato" %}
+            🍅
+        {% elif item.vegetable_name == "Potato" %}
+            🥔
+        {% elif item.vegetable_name == "Onion" %}
+            🧅
+        {% elif item.vegetable_name == "Carrot" %}
+            🥕
+        {% elif item.vegetable_name == "Cabbage" %}
+            🥬
+        {% elif item.vegetable_name == "Brinjal" %}
+            🍆
+        {% elif item.vegetable_name == "Chilli" %}
+            🌶️
+        {% elif item.vegetable_name == "Cucumber" %}
+            🥒
+        {% else %}
+            🥗
+        {% endif %}
+
+    </div>
+
+    <h2>{{ item.vegetable_name }}</h2>
+
+    <p>
+        Available:
+        <strong>{{ item.quantity }} kg</strong>
+    </p>
+
+    <p>Vendor: {{ item.vendor_name }}</p>
+
+    <p>Location: {{ item.vendor_location }}</p>
+
+    <hr>
+
+    <h3>🌿 Freshness</h3>
+
+    {% if item.freshness == "high" %}
+        <span class="freshness-high">🟢 Fresh</span>
+    {% elif item.freshness == "medium" %}
+        <span class="freshness-medium">🟡 Medium</span>
+    {% else %}
+        <span class="freshness-low">🔴 Needs Quick Sale</span>
+    {% endif %}
+
+    <p class="old-price">
+        Original: ₹{{ item.original_price }}/kg
+    </p>
+
+    <h2 class="discount-price">
+        ₹{{ item.discounted_price }}/kg
+    </h2>
+
+    <span class="discount-label">
+        {{ item.discount }}% OFF
+    </span>
+
+    <p>🤖 AI Recommended Discount</p>
+
+    <form
+        method="POST"
+        action="{{ url_for('add_to_cart', stock_id=item.stock_id) }}"
+    >
+
+        <label>Quantity (kg)</label>
+
+        <input
+            type="number"
+            name="quantity"
+            min="0.1"
+            max="{{ item.quantity }}"
+            step="0.1"
+            value="1"
+            required
+        >
+
+        <button type="submit" class="btn full-width">
+            🛒 Add to Cart
+        </button>
+
+    </form>
+
+</div>
+
+{% else %}
+
+<div class="empty-state">
+    <h2>🥬 No Vegetables Found</h2>
+    <p>Try changing your search or filters.</p>
+</div>
+
+{% endfor %}
+
+</div>
+
+<div style="text-align:center;margin-top:25px;">
+    <a href="/cart" class="btn">🛒 View My Cart</a>
+</div>
+
+<style>
+
+.filter-box {
+    background: #f0f9f1;
+    padding: 22px;
+    border-radius: 12px;
+    margin: 20px 0;
+}
+
+.filter-box input,
+.filter-box select {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 15px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+}
+
+.market-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.vegetable-card {
+    padding: 20px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+}
+
+.vegetable-icon {
+    font-size: 45px;
+    text-align: center;
+}
+
+.old-price {
+    text-decoration: line-through;
+    color: gray;
+}
+
+.discount-price {
+    color: #16833b;
+}
+
+.discount-label {
+    background: #d4edda;
+    color: #155724;
+    padding: 7px 12px;
+    border-radius: 7px;
+}
+
+.freshness-high,
+.freshness-medium,
+.freshness-low {
+    display: inline-block;
+    padding: 7px;
+    border-radius: 7px;
+    margin-bottom: 10px;
+}
+
+.freshness-high {
+    background: #d4edda;
+}
+
+.freshness-medium {
+    background: #fff3cd;
+}
+
+.freshness-low {
+    background: #f8d7da;
+}
+
+.reset-link {
+    display: block;
+    margin-top: 12px;
+    text-align: center;
+}
+
+</style>
+
+{% endblock %}

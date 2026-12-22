@@ -1,0 +1,89 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="page-heading">
+    <h1>📦 Vendor Order Management</h1>
+    <p>Manage customer orders in Smart Market.</p>
+</section>
+
+{% if orders %}
+
+<div class="table-container">
+
+<table>
+    <thead>
+        <tr>
+            <th>Order ID</th>
+            <th>Customer</th>
+            <th>Vegetable</th>
+            <th>Quantity</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th>Update</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+    {% for order in orders %}
+
+    <tr>
+        <td>#{{ order.order_id }}</td>
+
+        <td>
+            {{ order.customer_name }}
+            <br>
+            {{ order.customer_phone }}
+        </td>
+
+        <td>{{ order.vegetable_name }}</td>
+
+        <td>{{ order.quantity }} kg</td>
+
+        <td>₹{{ order.total_amount }}</td>
+
+        <td>{{ order.status }}</td>
+
+        <td>
+            <form
+                method="POST"
+                action="{{ url_for('update_order', order_id=order.order_id) }}"
+            >
+
+                <select name="status">
+                    <option value="Placed">Placed</option>
+                    <option value="Accepted">Accepted</option>
+                    <option value="Ready">Ready</option>
+                    <option value="Completed">Completed</option>
+                    <option value="Cancelled">Cancelled</option>
+                </select>
+
+                <button type="submit" class="btn">
+                    Update
+                </button>
+
+            </form>
+        </td>
+    </tr>
+
+    {% endfor %}
+
+    </tbody>
+</table>
+
+</div>
+
+{% else %}
+
+<div class="empty-state">
+    <h2>📦 No Orders Yet</h2>
+    <p>Customer orders will appear here.</p>
+</div>
+
+{% endif %}
+
+<a href="/vendor" class="btn">Back to Dashboard</a>
+
+{% endblock %}

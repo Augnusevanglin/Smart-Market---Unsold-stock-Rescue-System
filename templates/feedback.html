@@ -1,0 +1,64 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="page-heading">
+    <h1>⭐ Customer Feedback</h1>
+    <p>Your feedback helps local vegetable vendors improve.</p>
+</section>
+
+<div class="form-section">
+
+    <form method="POST" action="/feedback">
+
+        <label>Customer Name</label>
+        <input
+            type="text"
+            name="customer_name"
+            placeholder="Enter your name"
+            required
+        >
+
+        <label>Vegetable Name</label>
+        <select name="vegetable_name" required>
+            <option value="">Select vegetable</option>
+            <option>Tomato</option>
+            <option>Potato</option>
+            <option>Onion</option>
+            <option>Carrot</option>
+            <option>Cabbage</option>
+            <option>Brinjal</option>
+            <option>Chilli</option>
+            <option>Cucumber</option>
+        </select>
+
+        <label>Rate Vegetable Quality</label>
+
+        <select name="rating" required>
+            <option value="">Select rating</option>
+            <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+            <option value="4">⭐⭐⭐⭐ Very Good</option>
+            <option value="3">⭐⭐⭐ Good</option>
+            <option value="2">⭐⭐ Poor</option>
+            <option value="1">⭐ Very Poor</option>
+        </select>
+
+        <label>Your Feedback</label>
+
+        <textarea
+            name="feedback"
+            rows="5"
+            placeholder="Write your experience..."
+            required
+        ></textarea>
+
+        <button type="submit" class="btn full-width">
+            Submit Feedback
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

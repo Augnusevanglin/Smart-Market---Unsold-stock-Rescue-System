@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>📦 My Order Tracking</h1>
+
+<p>Track your Smart Market vegetable orders.</p>
+
+{% if orders %}
+
+<div class="orders-container">
+
+{% for order in orders %}
+
+<div class="order-card">
+
+    <h2>Order #{{ order.order_id }}</h2>
+
+    <h3>🥬 {{ order.vegetable_name }}</h3>
+
+    <p>
+        Quantity:
+        <strong>{{ order.quantity }} kg</strong>
+    </p>
+
+    <p>
+        Price:
+        ₹{{ order.price_per_kg }}/kg
+    </p>
+
+    <h3>Total: ₹{{ order.total_amount }}</h3>
+
+    <p>
+        Customer: {{ order.customer_name }}
+    </p>
+
+    <div class="status">
+
+        {% if order.status == "Placed" %}
+            <span class="placed">🟡 Order Placed</span>
+
+        {% elif order.status == "Accepted" %}
+            <span class="accepted">🔵 Accepted</span>
+
+        {% elif order.status == "Ready" %}
+            <span class="ready">🟢 Ready for Pickup</span>
+
+        {% elif order.status == "Completed" %}
+            <span class="completed">✅ Completed</span>
+
+        {% elif order.status == "Cancelled" %}
+            <span class="cancelled">❌ Cancelled</span>
+
+        {% endif %}
+
+    </div>
+
+    <p class="date">
+        Ordered on: {{ order.created_at }}
+    </p>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% else %}
+
+<div class="empty">
+
+    <h2>🛒 No Orders Yet!</h2>
+
+    <p>Your orders will appear here.</p>
+
+    <a href="/marketplace">Shop Now</a>
+
+</div>
+
+{% endif %}
+
+<style>
+
+.orders-container {
+    max-width: 750px;
+    margin: 25px auto;
+}
+
+.order-card {
+    background: #f0f9f1;
+    padding: 22px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    border: 1px solid #d5e8d7;
+}
+
+.status span {
+    display: inline-block;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.placed {
+    background: #fff3cd;
+}
+
+.accepted {
+    background: #cce5ff;
+}
+
+.ready {
+    background: #d4edda;
+}
+
+.completed {
+    background: #b8e6c1;
+}
+
+.cancelled {
+    background: #f8d7da;
+}
+
+.date {
+    color: gray;
+    font-size: 13px;
+}
+
+.empty {
+    text-align: center;
+    padding: 40px;
+}
+
+.empty a {
+    display: inline-block;
+    background: green;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+</style>
+
+{% endblock %}

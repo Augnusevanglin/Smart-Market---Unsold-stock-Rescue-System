@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="stock-container">
+
+    <h1>🥕 Add Vegetable Stock</h1>
+
+    <h3>Select Vegetable Picture</h3>
+
+    <div class="vegetable-grid">
+
+        <button type="button" onclick="selectVeg('Tomato')">
+            🍅<br>Tomato
+        </button>
+
+        <button type="button" onclick="selectVeg('Potato')">
+            🥔<br>Potato
+        </button>
+
+        <button type="button" onclick="selectVeg('Onion')">
+            🧅<br>Onion
+        </button>
+
+        <button type="button" onclick="selectVeg('Carrot')">
+            🥕<br>Carrot
+        </button>
+
+        <button type="button" onclick="selectVeg('Beans')">
+            🫘<br>Beans
+        </button>
+
+        <button type="button" onclick="selectVeg('Brinjal')">
+            🍆<br>Brinjal
+        </button>
+
+        <button type="button" onclick="selectVeg('Cucumber')">
+            🥒<br>Cucumber
+        </button>
+
+        <button type="button" onclick="selectVeg('Chilli')">
+            🌶️<br>Chilli
+        </button>
+
+    </div>
+
+    <form method="POST" action="/add-stock">
+
+        <label>Vegetable Name</label>
+
+        <input
+            type="text"
+            id="vegetable_name"
+            name="vegetable_name"
+            placeholder="Select or type vegetable"
+            required
+        >
+
+        <label>Quantity (kg)</label>
+
+        <input
+            type="number"
+            id="quantity"
+            name="quantity"
+            min="0.1"
+            step="0.1"
+            placeholder="Enter quantity"
+            required
+        >
+
+        <label>Original Price (₹ per kg)</label>
+
+        <input
+            type="number"
+            id="original_price"
+            name="original_price"
+            min="0.01"
+            step="0.01"
+            placeholder="Enter price"
+            required
+        >
+
+        <label>Freshness</label>
+
+        <select name="freshness" required>
+            <option value="">Select Freshness</option>
+            <option value="high">High</option>
+            <option value="medium">Medium</option>
+            <option value="low">Low</option>
+        </select>
+
+        <button type="submit" class="submit-btn">
+            Add Vegetable Stock
+        </button>
+
+    </form>
+
+    <a href="/vendor">Back to Dashboard</a>
+
+</div>
+
+<style>
+
+.stock-container {
+    max-width: 550px;
+    margin: 30px auto;
+    padding: 25px;
+    background: #f0fff0;
+    border-radius: 15px;
+}
+
+.stock-container h1,
+.stock-container h3 {
+    text-align: center;
+    color: #218838;
+}
+
+.vegetable-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.vegetable-grid button {
+    padding: 15px 5px;
+    background: white;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.vegetable-grid button:hover {
+    border-color: green;
+    background: #e1ffe1;
+}
+
+.stock-container label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.stock-container input,
+.stock-container select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 7px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    box-sizing: border-box;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 14px;
+    margin-top: 25px;
+    background: #218838;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+</style>
+
+<script>
+
+function selectVeg(name) {
+    document.getElementById("vegetable_name").value = name;
+}
+
+</script>
+
+{% endblock %}

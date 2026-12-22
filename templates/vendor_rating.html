@@ -1,0 +1,63 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="page-heading">
+    <h1>⭐ Vendor Rating Dashboard</h1>
+    <p>See what customers think about your vegetables.</p>
+</section>
+
+<div class="dashboard-cards">
+
+    <div class="dashboard-card">
+        <h3>⭐ Average Rating</h3>
+        <h2>{{ average_rating }}/5</h2>
+    </div>
+
+    <div class="dashboard-card">
+        <h3>📝 Total Reviews</h3>
+        <h2>{{ total_reviews }}</h2>
+    </div>
+
+</div>
+
+<h2>Customer Reviews</h2>
+
+{% if feedback_list %}
+
+{% for item in feedback_list %}
+
+<div class="vegetable-card">
+
+    <h3>🥕 {{ item.vegetable_name }}</h3>
+
+    <p>Customer: {{ item.customer_name }}</p>
+
+    <p>
+        Rating:
+        {% for i in range(item.rating) %}
+            ⭐
+        {% endfor %}
+    </p>
+
+    <p>{{ item.feedback }}</p>
+
+    <small>{{ item.created_at }}</small>
+
+</div>
+
+{% endfor %}
+
+{% else %}
+
+<div class="empty-state">
+    <h3>No reviews available yet.</h3>
+    <p>Customer reviews will appear here.</p>
+</div>
+
+{% endif %}
+
+<a href="/vendor" class="btn">Back to Dashboard</a>
+
+{% endblock %}

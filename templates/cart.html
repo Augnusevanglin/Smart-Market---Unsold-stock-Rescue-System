@@ -1,0 +1,87 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="page-heading">
+    <h1>🛒 My Shopping Cart</h1>
+    <p>Review your vegetables before placing your order.</p>
+</section>
+
+{% if cart_items %}
+
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>Vegetable</th>
+                <th>Quantity</th>
+                <th>Price per kg</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for item in cart_items %}
+            <tr>
+                <td>{{ item.vegetable_name }}</td>
+                <td>{{ item.quantity }} kg</td>
+                <td>₹{{ item.price }}/kg</td>
+                <td>₹{{ item.subtotal }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="form-section" style="margin-top:25px;">
+
+    <h2>Order Summary</h2>
+
+    <h2 class="discount-price">
+        Total: ₹{{ grand_total }}
+    </h2>
+
+    <form method="POST" action="{{ url_for('place_order') }}">
+
+        <label>Customer Name</label>
+        <input
+            type="text"
+            name="customer_name"
+            placeholder="Enter your name"
+            required
+        >
+
+        <label>Mobile Number</label>
+        <input
+            type="tel"
+            name="customer_phone"
+            placeholder="Enter your phone number"
+            pattern="[0-9]{10}"
+            maxlength="10"
+            required
+        >
+
+        <button type="submit" class="btn full-width">
+            Confirm and Place Order
+        </button>
+
+    </form>
+
+</div>
+
+{% else %}
+
+<div class="empty-state">
+    <h2>🛒 Your cart is empty!</h2>
+
+    <p>Add some vegetables from our marketplace.</p>
+
+    <a href="/marketplace" class="btn">
+        Explore Vegetables
+    </a>
+</div>
+
+{% endif %}
+
+{% endblock %}

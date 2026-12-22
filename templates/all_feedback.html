@@ -1,0 +1,45 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="page-heading">
+    <h1>⭐ Customer Reviews</h1>
+    <p>Feedback from Smart Market customers.</p>
+</section>
+
+{% if feedback_list %}
+
+{% for item in feedback_list %}
+
+<div class="vegetable-card">
+
+    <h3>{{ item.vegetable_name }}</h3>
+
+    <p>Customer: {{ item.customer_name }}</p>
+
+    <p>
+        Rating:
+        {% for i in range(item.rating) %}
+            ⭐
+        {% endfor %}
+    </p>
+
+    <p>{{ item.feedback }}</p>
+
+    <small>{{ item.created_at }}</small>
+
+</div>
+
+{% endfor %}
+
+{% else %}
+
+<div class="empty-state">
+    <h2>No Feedback Yet!</h2>
+    <p>Customer reviews will appear here.</p>
+</div>
+
+{% endif %}
+
+{% endblock %}

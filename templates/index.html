@@ -1,0 +1,78 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>🥬 Smart Market</h1>
+
+        <h2>Save Vegetables, Reduce Food Waste!</h2>
+
+        <p>
+            A smart platform connecting vegetable vendors
+            with customers to rescue unsold vegetables
+            through affordable discounted prices.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="/vendor" class="btn">
+                Vendor Dashboard
+            </a>
+
+            <a href="/marketplace" class="btn btn-secondary">
+                Explore Marketplace
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="features">
+
+    <h2>Our Smart Features</h2>
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+            <div class="feature-icon">🤖</div>
+            <h3>AI Discount Recommendation</h3>
+            <p>
+                Recommends suitable discounts based
+                on remaining quantity, time and freshness.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🎤</div>
+            <h3>Telugu Voice Assistance</h3>
+            <p>
+                Helps vendors enter vegetable stock
+                using their regional language.
+                Coming soon.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🛒</div>
+            <h3>Smart Marketplace</h3>
+            <p>
+                Helps customers discover affordable
+                vegetables from nearby vendors.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section class="about-section">
+    <h2>Why Smart Market?</h2>
+
+    <p>
+        Every day, vegetables remain unsold in local markets.
+        Smart Market helps vendors sell surplus stock at
+        discounted prices instead of allowing good food
+        to go to waste.
+    </p>
+</section>
+
+{% endblock %}
